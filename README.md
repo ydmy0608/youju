@@ -11,8 +11,8 @@
 | 方式 | 入口 / 文件 | 适用场景 |
 | --- | --- | --- |
 | **在线完整体验（推荐）** | https://37rxvrjr76uqe80n0ix.traesite.cn | 包含云端「智能问答」（内置模型服务、限流保护）、「只查校网」、「本机核验」三种模式 |
-| **纯离线免 Key 版** | 下载 [`dist/有据V3.1-离线体验.html`](dist/有据V3.1-离线体验.html) 双击即开（也可在 Releases 下载） | 无需联网、无需注册、无需 Key，单文件包含本机核验、模板核验台与独立试用 |
-| **自带 Key 自由版（BYOK）** | 下载 [`dist/有据V3.1-自带Key自由版.html`](dist/有据V3.1-自带Key自由版.html) | 用户自己在浏览器里填写兼容接口的 Base URL、Key、模型名；Key 只保存在本机浏览器 |
+| **纯离线免 Key 版** | 在 [Releases v3.1](https://github.com/ydmy0608/youju/releases/tag/v3.1) 下载 `youju-v3.1-offline.html`（或 `dist/有据V3.1-离线体验.html`）双击即开 | 无需联网、无需注册、无需 Key，单文件包含本机核验、模板核验台与独立试用 |
+| **自带 Key 自由版（BYOK）** | 在 [Releases v3.1](https://github.com/ydmy0608/youju/releases/tag/v3.1) 下载 `youju-v3.1-byok.html` | 用户自己在浏览器里填写兼容接口的 Base URL、Key、模型名；Key 只保存在本机浏览器 |
 | **Mac 本地完整包** | [`dist/有据V3.1-Mac体验包.zip`](dist/有据V3.1-Mac体验包.zip) | 包含本地 Python 服务（校网检索、OCR、模型服务对接）与启动脚本 |
 
 **关于为什么本仓库不开启 GitHub Pages 在线演示：**
