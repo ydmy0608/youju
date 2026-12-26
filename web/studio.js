@@ -112,7 +112,9 @@ const Studio=(()=>{
    }
    if(!q&&!m&&mode==='ask')return false;
    if(explicitAnswer&&mode==='ask'){explicitAnswer=false;return false}
-   if(mode==='study'||(Cloud.mode()!=='school'&&Study.relevant(q||m))){
+   const subjectMatch=Cloud.mode()!=='school'&&Study.relevant(q||m);
+   const askWantsCourse=/(?:不考|只考|重点为|复习范围|考试范围)/.test(q||m)||/(?:找课|选课|帮我找.*课|推荐.*(?:网课|课程|视频)|哪一节课|哪一节讲|哪节课|哪门课|在哪个视频|视频第几集)/.test(q)||/^\s*(?:高数|高等数学)?\s*\d\.\d(?:\.\d)?\s*$/.test(q);
+   if(mode==='study'||(subjectMatch&&askWantsCourse)){
      Study.open(q,m);to('study');return true
    }
    if(/入[团党]申请书/.test(q)&&/格式|检查|核对/.test(q)&&!m){to('letters');if(q.includes('入团申请书'))Letters.act('type','league');return true}
