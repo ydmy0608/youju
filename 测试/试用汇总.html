@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';form-action 'none';base-uri 'none'">
+<title>有据 · 试用汇总</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f8f5;color:#133e34;font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}main{margin:4vw auto;max-width:980px;padding:18px}h1{margin:0;font-size:clamp(28px,4vw,45px);line-height:1.25}h2{font-size:21px;margin:26px 0 12px}p,small{color:#48665c}b,strong{color:#08674f}header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}button,label{font:inherit;font-weight:600;border-radius:10px;padding:11px 16px;display:inline-block;cursor:pointer;background:#066450;color:white;border:0}label{position:relative;overflow:hidden;vertical-align:middle}label:focus-within{outline:3px solid #eda83e}input{opacity:0;position:absolute;inset:0;width:100%;cursor:pointer}button{background:none;color:#08674f}section{padding:22px 26px;background:white;border:1px solid #d7e4dd;border-radius:16px;margin-top:20px}section h2{margin:0}table{border-collapse:collapse;text-align:left;width:100%;font-size:14px}th,td{padding:11px 4px;border-bottom:1px solid #e3ece7;text-align:right}th:first-child,td:first-child{text-align:left}strong{font-size:22px;font-weight:700}.line{display:flex;align-items:center;gap:18px;justify-content:space-between}.track{background:#edf4ef;height:7px;border-radius:7px;margin:3px 0 15px;overflow:hidden}.bar{background:#148263;height:100%}.wide{overflow-x:auto}#empty{padding:44px 10px;text-align:center}#status{font-size:14px}button:disabled{color:#83958e;cursor:default}@media(max-width:600px){section{padding:18px}table{min-width:550px}.line{font-size:14px}}
+</style>
+<main>
+<header><div><b>有据　/　学习中心</b><h1>选对课以后，题做对了吗？</h1></div>
+<div><label>选择匿名记录<input type="file" id="files" accept=".json" multiple></label><button id="clear">清空</button></div></header>
+<p>只选同学自愿提供的「有据-匿名学习记录」JSON。一次选择同一批全部文件，重新选择会替换统计。文件只在此页处理。</p>
+<section id="empty"><h2>还没有导入记录</h2><p>请把自动测试和真实试用分开统计。记录数无法代表独立人数。</p></section>
+<p id="status" role="status"></p>
+<div id="result" hidden>
+<section><h2>选课挑战</h2><p id="desc"></p><div id="bars"></div><small>改选指看过提示后选择正确课号。变式统计首次作答，没做和跳过都不算答对。每项分母标在右边。</small></section>
+<section><h2>哪些讲解需要改进</h2><p>逐知识点统计每份记录最近一次练习。先看「跟不上」「打不开」较集中的行，再核对课节。重练可能提高这一栏的成绩。</p>
+<div class="wide"><table><thead><tr><th>知识点</th><th>记录</th><th>跟不上</th><th>太简单</th><th>打不开</th><th>摸底答错后变式答对</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p><small>这里只反映导入记录的分布。没有对照组，不据此推断节省了多少时间或效果由产品造成。</small></p></section>
+<button id="save">导出汇总 JSON</button>
+</div></main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const names=new Set(["函数极限","等价无穷小替换","函数连续性","导数的定义","导数的几何意义","可导与连续","基本求导公式","四则运算求导","复合函数求导","高阶导数","隐函数求导","微分的定义","罗尔定理","拉格朗日中值定理","洛必达法则","泰勒公式","函数极值","不定积分与原函数","换元积分法","分部积分法"]);
+const scores=['答对','答错','未做','跳过'];
+const choices=['2.1.1','2.2.1','2.1.2'];
+let report,serial=0;
+function valid(r){
+ return names.has(r?.知识点)&&scores.includes(r.摸底)&&scores.includes(r.变式)&&['未反馈','适合我','跟不上','太简单','打不开'].includes(r.反馈)&&(!('初选' in r)||r.知识点==='导数的定义'&&[...choices,'不确定'].includes(r.初选)&&[...choices,'未确认'].includes(r.核对后确认)&&scores.includes(r.首次变式))
+}
+function clear(){
+ serial++;report=null;el('files').value='';el('empty').hidden=false;el('result').hidden=true;
+ for(const id of ['rows','bars','status','desc'])el(id).replaceChildren()
+}
+el('clear').onclick=clear;
+el('files').onchange=async e=>{
+ const files=Array.from(e.target.files);clear();const run=serial;
+ if(files.length>500){el('status').textContent='每批最多 500 份。';return}
+ const seen=new Set(),all=[];let invalid=0,dupes=0;
+ for(const file of files){
+   try{
+     if(!/\.json$/i.test(file.name)||file.size>80000)throw Error();
+     const o=JSON.parse(await file.text()),a=o.记录;
+     if(o.类型!=='本机练习'||o.版本!=='3.0'||!Array.isArray(a)||a.length<1||a.length>20||!a.every(valid)||new Set(a.map(r=>r.知识点)).size!==a.length)throw Error();
+     const key=JSON.stringify(a);
+     if(seen.has(key)){dupes++;continue}
+     seen.add(key);all.push(...a)
+   }catch{invalid++}
+ }
+ if(run!==serial)return;
+ el('status').textContent=`有效 ${seen.size} 份 · 完全相同 ${dupes} 份已合并 · 无法使用 ${invalid} 份。相同内容也可能来自不同学生。`;
+ if(!seen.size)return;
+ el('empty').hidden=true;el('result').hidden=false;
+ const trials=all.filter(r=>r.初选),missed=trials.filter(r=>choices.includes(r.初选)&&r.初选!=='2.1.1'),fixed=missed.filter(r=>r.核对后确认==='2.1.1'),pass=a=>a.filter(r=>r.首次变式==='答对').length;
+ const metrics=[['初选了其他课节',missed.length,trials.length],['初选错误，核对后改对',fixed.length,missed.length],['改对课节且首次变式答对',pass(fixed),fixed.length],['全部挑战中首次变式答对',pass(trials),trials.length]];
+ const count=key=>trials.filter(r=>r.初选===key).length;
+ const notDone=trials.filter(r=>r.首次变式==='未做'||r.首次变式==='跳过').length;
+ el('desc').textContent=`共 ${trials.length} 次挑战，初选正确 ${count('2.1.1')} 次，初选不确定 ${count('不确定')} 次。变式未作答或跳过 ${notDone} 次。`;
+ for(const [label,n,d] of metrics){
+   const line=document.createElement('div');line.className='line';line.textContent=label;
+   const stat=document.createElement('strong');stat.textContent=d?n+' / '+d:'无样本';line.append(stat);
+   const track=document.createElement('div');track.className='track';const bar=document.createElement('div');bar.className='bar';bar.style.width=(d?n*100/d:0)+'%';track.append(bar);el('bars').append(line,track)
+ }
+ const topics=[];
+ for(const name of names){
+  const data=all.filter(r=>r.知识点===name);if(!data.length)continue;
+  const feedback=k=>data.filter(r=>r.反馈===k).length;
+  topics.push({知识点:name,记录:data.length,跟不上:feedback('跟不上'),太简单:feedback('太简单'),打不开:feedback('打不开'),摸底答错后变式答对:data.filter(r=>r.摸底==='答错'&&r.变式==='答对').length});
+ }
+ topics.sort((a,b)=>b.跟不上+b.打不开-a.跟不上-a.打不开);
+ for(const row of topics){const tr=document.createElement('tr');for(const x of Object.values(row)){const td=document.createElement('td');td.textContent=x;tr.append(td)}el('rows').append(tr)}
+ report={有效记录份数:seen.size,完全相同:dupes,未采纳:invalid,挑战次数:trials.length,初选正确:count('2.1.1'),初选不确定:count('不确定'),变式未做或跳过:notDone,挑战:metrics.map(([指标,次数,分母])=>({指标,次数,分母})),知识点汇总:topics};
+};
+el('save').onclick=()=>{
+ if(!report)return;
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));a.download='有据-试用汇总.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+</script></html>

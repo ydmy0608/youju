@@ -1,0 +1,67 @@
+/* Search, source audit and the two local documents share the same paper. */
+.pf-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:19px;max-width:980px;margin:18px auto 0;line-height:1.65}
+.pf-paper{min-width:0;background:#fff;border:1px solid var(--line);border-radius:19px;padding:clamp(18px,3vw,30px);box-shadow:var(--shadow)}
+.pf-search{border-color:#bed5c7}
+.pf-row,.pf-query,.pf-hint,.pf-actions{display:flex;align-items:center;gap:12px}
+.pf-row{justify-content:space-between;flex-wrap:wrap;gap:7px 16px}
+.pf-row>*{min-width:0}
+.pf-wrap h2,.pf-search label{font-size:21px;font-weight:660;line-height:1.5;letter-spacing:-.5px}
+.pf-wrap h3{font-size:17px;line-height:1.6}
+.pf-wrap p{font-size:14px;margin-top:7px}
+.pf-wrap small,.pf-hint{font-size:13px;line-height:1.65;color:#587168}
+.pf-wrap small svg{margin-top:-3px}
+#pf-channels{color:var(--green);font-size:14px;font-weight:550}
+#pf-engine{padding:5px 8px;border:1px solid #cfdfd5;background:#fafcf9}
+#pf-engine:focus-visible,.pf-wrap summary:focus-visible{outline:3px solid #00967d84;outline-offset:3px}
+.pf-query{margin-top:16px}
+.pf-query input{padding:11px 15px;background:#fafcf9;border-color:#c9dacf}
+.pf-wrap .pf-query button{min-height:50px}
+.pf-query button:disabled{cursor:not-allowed}
+.pf-hint{align-items:flex-start;gap:6px;margin-top:10px}
+.pf-hint svg{margin-top:3px}
+.pf-progress,.pf-wrap .pf-warn,.pf-wrap .pf-reminder{margin-top:17px;padding:11px 15px;border-radius:9px;font-size:14px;line-height:1.7;color:#315f50;background:#f0f7f2}
+.pf-wrap .pf-warn{background:#fff5e3;color:#874c15}
+.pf-progress progress{width:100%;height:4px;accent-color:var(--green);display:block;margin:3px auto 9px}
+.pf-source{padding:23px 0}
+.pf-source+.pf-source,.pf-category,.pf-audit,.pf-candidate{border-top:1px solid var(--line)}
+.pf-source h3{margin-top:7px}
+.pf-source blockquote{white-space:pre-wrap;line-height:1.9;font-size:15px;color:var(--ink);background:#faf9f3;border-left:3px solid #b6bf99;padding:12px 18px;margin:10px 0}
+.pf-row .text{flex:none}
+.pf-row small{flex:1 1 55%}
+.pf-row h2+small{text-align:right;flex:0 1 auto}
+.pf-wrap mark{background:#ffedb6;color:inherit;border-radius:3px;padding:1px 0}
+.pf-audit{padding-top:16px}
+.pf-wrap summary{cursor:pointer;color:var(--green);font-size:14px;font-weight:580;padding:5px 0}
+.pf-candidate{padding:15px 0;margin-top:8px;font-size:14px}
+.pf-candidate a{color:var(--green);line-height:1.65}
+.pf-candidate a:hover{text-decoration:underline}
+.pf-candidate small{display:block;margin:3px 0}
+.pf-candidate p{margin-top:4px;font-size:13px}
+.pf-candidate strong{font-weight:570;color:#325549}
+.pf-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:17px}
+.pf-pair>div{min-width:0}
+.pf-local label{color:#325549;font-size:14px;font-weight:610}
+.pf-local textarea{display:block;min-height:120px;margin-top:6px;font-size:15px;line-height:1.7;padding:13px 15px;background:#fdfdfa}
+.pf-local .pf-actions{justify-content:flex-end;margin-top:15px}
+.pf-category{margin-top:20px;padding-top:17px}
+.pf-category .pf-row span{color:#53756c;font-size:13px}
+.pf-category .pf-row .pf-different{background:#fff3dc;color:#814b1b;border-radius:6px;padding:2px 9px}
+.pf-category .pf-pair{margin-top:1px}
+.pf-category p{color:var(--ink);font-size:15px;margin-top:12px;line-height:1.8}
+.pf-category small{display:block;font-size:12px;margin-bottom:4px}
+.pf-category .pf-empty{color:var(--dim);font-size:14px}
+.pf-category details{margin-top:8px}
+@media(max-width:650px){
+ .pf-wrap{margin-top:13px;gap:14px}
+ .pf-wrap h2,.pf-search label{font-size:18px}
+ .pf-wrap .pf-query{display:grid;grid-template-columns:minmax(0,1fr);margin-top:12px;gap:9px}
+ .pf-wrap .pf-query button{min-height:43px}
+ .pf-wrap .pf-hint,.pf-wrap small{font-size:12px}
+ .pf-pair{grid-template-columns:minmax(0,1fr);gap:12px}
+ .pf-local textarea{min-height:100px;height:108px;font-size:16px;padding:10px 12px}
+ .pf-local .pf-actions button{width:100%}
+ .pf-category .pf-pair{gap:0}
+ .pf-source blockquote{padding:11px 14px}
+ .pf-row .text{max-width:100%}
+ .pf-source .pf-row small{flex-basis:100%}
+}

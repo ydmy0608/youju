@@ -1,0 +1,125 @@
+html{--ink:#123b34;--green:#09664f;--bg:#f5f8f6;--line:#dae4df;--honey:#ffe58b;--rust:#913b16}
+main,footer{width:min(1120px,91%)}
+header .head{width:min(1120px,91%);padding-inline:0;gap:clamp(30px,5vw,76px)}
+header .head button{white-space:nowrap}
+header .headright{gap:14px}
+header .headright .active{color:var(--green);font-weight:680}
+body[data-page=desk]{background:#f5f8f6}
+.du-home{display:grid;grid-template-columns:42fr 58fr;gap:4%;align-items:center;margin:62px auto 50px}
+.du-lead h1{font-size:clamp(32px,3.95vw,52px);font-weight:780;line-height:1.22;letter-spacing:-1.9px;margin:18px 0}
+.du-lead p{max-width:24em;line-height:1.85;color:#435f56;text-wrap:pretty}
+.du-lead>small{margin-top:15px;display:flex;align-items:center;gap:6px}
+.du-label{font-size:14px;color:var(--green);font-weight:600}
+.du-lead>.flow{margin:26px 0 0;gap:18px}
+.du-lead .primary{min-height:49px}
+.du-paper{padding:29px 28px 21px;background:white;border:1px solid #c6dacf;box-shadow:0 5px 0 -1px #eff4f0,0 6px 0 -1px #bbcfc4,0 11px 0 -2px #fff,0 12px 0 -2px #c5d3cb,0 18px 36px -14px #2a60432b;border-radius:15px 15px 10px 10px;position:relative;min-width:0}
+.du-binding{position:absolute;top:-7px;right:30px;width:62px;height:12px;background-color:#fad65a;box-shadow:inset 0 -3px #eabe39;border-radius:2px;transform:rotate(3deg)}
+.du-paper h2{font-size:20px}
+.du-paper>.row .text{font-size:13px}
+.du-compare{margin:17px 0;overflow-wrap:anywhere}
+.du-row{display:grid;align-items:stretch;grid-template-columns:21fr 35fr 44fr;border-bottom:1px solid #e3ebe6}
+.du-row>div,.du-row>span,.du-row>b{padding:13px 8px;font-size:15px;line-height:1.6;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.du-row>div{font-weight:550}
+.du-row>span{color:#5d756c;font-size:13px;padding-left:0}
+.du-top{background:#edf5f0;border-radius:7px 7px 0 0}
+.du-row.du-top>*{padding:10px 8px;font-size:13px}
+.du-row>span small{display:none}
+.du-bad>span small{display:inline;font-size:11px;line-height:1.2;color:var(--rust);font-weight:650}
+.du-bad>div{background:#fffaf0;color:#763511}
+.du-bad mark{background:var(--honey);color:#752a08;border-radius:4px;padding:0 2px;box-decoration-break:clone}
+.du-bad mark:empty{display:none}
+.du-row>div{display:block;align-content:center}
+.du-state{display:inline-flex;color:var(--green);align-items:center;gap:4px;font-weight:640;font-size:14px;line-height:1.5}
+.du-caution{color:var(--rust)}
+.du-rail,.du-switch{display:flex;align-items:stretch;gap:2px;padding:3px;background:#eff3f0;border-radius:8px}
+.du-rail button,.du-switch button{font-size:13px;flex:1;justify-content:center;color:#50675e;line-height:1.4;padding:8px 2px;text-align:center}
+.du-rail .selected,.du-switch .selected{background:white;border-radius:6px;box-shadow:0 1px 4px #254c3424;color:var(--green);font-weight:680}
+.du-again{display:flex;align-items:center;gap:12px;justify-content:space-between;min-height:48px;margin-top:15px}
+.du-again strong{font-size:15px}
+.du-again .secondary{font-size:14px;min-height:40px;padding:9px 14px}
+.du-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:0 23px;padding:24px 0;border-block:1px solid #d1ded6}
+.du-tools h2{grid-column:1/-1;font-size:20px;margin-bottom:13px}
+.du-tools button{padding:10px 0;gap:14px}
+.du-tools button>svg{color:var(--green)}
+.du-tools button>svg:last-child{margin-left:auto}
+.du-tools b,.du-tools small{display:block;line-height:1.6}
+.du-tools b{font-size:15px}
+.du-tools small{margin-top:3px}
+.du-tools button:hover b{text-decoration:underline;text-underline-offset:4px}
+.du-ask{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:24px;font-size:14px;color:#526e64}
+.du-pane{max-width:950px;margin:32px auto}
+.du-pane h1{margin:30px 0 12px}
+.du-switch{width:min(100%,395px);margin:22px 0 14px}
+.du-switch button{flex:auto;padding:10px}
+.du-edit{display:grid;grid-template-columns:1fr 1fr;gap:19px}
+.du-edit section,.du-result{border:1px solid var(--line);padding:22px;background:#fff;border-radius:14px;min-width:0}
+.du-edit section label{font-weight:660}
+.du-edit section textarea{display:block;margin:14px 0 9px;line-height:1.8;min-height:165px}
+.du-result{margin-top:23px}
+.du-result .du-compare{margin-top:0}
+.du-result .du-row>div{font-size:16px}
+.du-line{display:flex;color:var(--green);font-weight:480;font-size:12px;margin-top:6px;text-decoration:underline;text-underline-offset:3px}
+.du-verdict,.du-law{display:flex;gap:11px;align-items:flex-start;padding:18px 20px;background:#fff4dd;color:#833912;border-radius:9px;line-height:1.5}
+.du-verdict p,.du-law p{color:inherit;font-size:14px;margin:3px 0 0}
+.du-fine,.du-law,.du-delta{color:#14503d;background:#e6f3eb}
+.du-law{margin:18px 0}
+.du-law a{margin-top:8px;font-size:13px}
+.du-delta{border-left:3px solid #247f5d;padding:14px;margin-top:15px;font-size:15px;line-height:1.7}
+#du-out{display:block;margin:12px 0;padding:8px;border:1px solid var(--line)}
+@media(max-width:1000px){
+ .du-home{grid-template-columns:39fr 61fr;gap:3%;margin-top:38px}
+ .du-paper{padding:24px 16px 16px}
+ .du-row>div,.du-state{font-size:14px}
+ .du-lead>.flow{gap:12px}
+ .du-tools{column-gap:16px}
+ header .head{gap:24px}header nav{gap:20px}
+}
+@media(max-width:850px){
+ header .head{flex-wrap:wrap;gap:0;min-height:65px;height:auto;padding-top:13px}
+ header nav{order:3;width:100%;height:45px;gap:0;justify-content:space-between;margin-top:4px}
+ header nav button{font-size:14px}
+ .du-home{display:block;margin:28px auto 38px;max-width:640px}
+ .du-lead h1{font-size:34px;margin:12px 0 9px}
+ .du-lead h1 br{display:none}
+ .du-lead>p{max-width:none;font-size:15px}
+ .du-lead>.flow{margin-top:15px;gap:14px}
+ .du-lead>small{margin-top:10px}
+ .du-paper{margin-top:24px}
+ .du-tools{grid-template-columns:1fr}
+ .du-tools button{padding:14px 0}
+ .du-edit{grid-template-columns:1fr}
+}
+@media(max-width:540px){
+ header .headright .round{display:flex;width:30px;height:30px}
+ header .headright{gap:10px}
+ header nav button{font-size:clamp(11px,3.36vw,14px)}
+ .du-home{margin:21px 0 28px}
+ .du-label{font-size:12px}
+ .du-lead h1{font-size:clamp(26px,7vw,33px);letter-spacing:-1px;text-wrap:balance}
+ .du-lead p{font-size:14px;line-height:1.7}
+ .du-lead>.flow{margin-top:12px}
+ .du-lead .primary{min-height:41px;padding:9px 13px;font-size:14px}
+ .du-lead .text{font-size:13px}
+ .du-lead small{font-size:12px}
+ .du-paper{margin-top:20px;padding:18px 12px 10px}
+ .du-paper h2{font-size:17px}
+ .du-compare{margin:13px 0}
+ .du-row{grid-template-columns:23fr 33fr 44fr}
+ .du-row>div,.du-row.du-top>*,.du-result .du-row>div{padding:10px 4px;font-size:13px}
+ .du-row>span,.du-state,.du-row.du-top>b,.du-row.du-top>span{font-size:12px}
+ .du-state{align-items:flex-start;gap:2px}.du-state svg{display:none}
+ .du-rail button{font-size:12px;flex-basis:45%}
+ .du-rail{display:grid;grid-template-columns:1fr 1fr}
+ .du-rail button{padding:7px 0}
+ .du-again{margin-top:8px;gap:5px}
+ .du-again strong{font-size:13px}
+ .du-again .secondary{font-size:12px;min-height:36px;padding:8px}
+ .du-pane{margin:20px 0}
+ .du-pane h1{font-size:25px;margin-top:20px}
+ .du-edit section,.du-result{padding:14px}
+ .du-verdict,.du-law{padding:13px}
+ .du-pane p{font-size:14px}
+ .du-edit section textarea{font-size:15px;height:170px}
+ .du-edit section label{font-size:15px}
+ .du-edit section .text{font-size:13px}
+}

@@ -1,0 +1,17 @@
+# 系统与缓存
+.DS_Store
+__pycache__/
+*.pyc
+*.log
+
+# 依赖与运行产物
+node_modules/
+server-node/node_modules/
+server-node/dist/
+server-node/index.html
+
+# 密钥与本地环境配置（绝不提交真实密钥）
+.env
+.env.*
+!.env.example
+execution-config.json

@@ -1,0 +1,54 @@
+#letter-box {margin:24px auto 0;max-width:1040px}
+.letter-head,.letter-tools,.letter-switch,.letter-local {display:flex;align-items:center;gap:14px}
+.letter-head {justify-content:space-between;flex-wrap:wrap;margin-bottom:26px}
+.letter-head h1 {font-size:clamp(27px,3.1vw,35px);margin-bottom:7px}
+.letter-head p {font-size:15px}
+.letter-switch {border-radius:12px;gap:3px;padding:4px;background:#e8f1eb;border:1px solid #dce7de}
+.letter-switch button {padding:10px 17px;border-radius:9px;font-size:14px;color:#51695f;justify-content:center}
+.letter-switch [aria-pressed=true] {color:var(--green);background:white;font-weight:650;box-shadow:0 1px 4px #13453615}
+.letter-grid {display:grid;grid-template-columns:minmax(0,1.45fr) minmax(305px,1fr);gap:clamp(24px,3.55vw,48px);align-items:start}
+.letter-paper {border-radius:19px;background:#fff;border:1px solid #cfded4;padding:clamp(17px,2.15vw,25px);box-shadow:var(--shadow)}
+.letter-tools {min-height:32px;flex-wrap:wrap}
+.letter-tools label {font-weight:650;font-size:17px;margin-right:auto}
+.letter-tools .primary {margin-left:auto;min-width:124px}
+#letter-text {display:block;line-height:1.9;min-height:235px;height:clamp(295px,37vh,445px);margin:13px 0 17px;border:1px solid #d5e2da;border-radius:11px;padding:15px 16px;background:#fcfdfb;scroll-margin:24px}
+#letter-text:focus {outline:0;border-color:#458e78;box-shadow:0 0 0 3px #15806412}
+#letter-text::selection {background:#fce2a6;color:var(--ink)}
+#letter-text[readonly] {background:#f2f7f3}
+#letter-note,#letter-hint,.letter-local,.letter-references p {font-size:13px;line-height:1.65}
+#letter-hint,#letter-note:not(:empty) {margin-top:12px}
+#letter-note {color:var(--green)}
+.letter-local {align-items:flex-start;gap:7px;margin:14px 5px}
+.letter-local svg {margin-top:3px}
+#letter-result {outline:none;scroll-margin-top:24px}
+#letter-result h2 {font-size:21px}
+#letter-result>p {font-size:14px;margin:4px 0 8px}
+#letter-result ol {margin:0;padding:0;list-style:none}
+#letter-result li {display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+#letter-result li>div {flex:1;min-width:0}
+#letter-result li b {font-size:15px;line-height:23px}
+#letter-result li p {font-size:14px;line-height:1.6;margin-top:3px}
+.letter-mark {display:grid;place-items:center;width:23px;height:23px;border-radius:50%;font-size:13px;font-weight:600;background:#e7eee8;color:#516c64}
+#letter-result li small {margin-left:8px}
+#letter-result li .text {float:right;line-height:23px;font-size:13px;gap:2px;text-decoration:underline;text-decoration-color:#acd1c1;text-underline-offset:3px}
+.letter-found .letter-mark {background:#dff2e7;color:var(--green)}
+.letter-review .letter-mark {background:#fbe6c0;color:#904900}
+.letter-review small,.letter-review b {color:#905010}
+.letter-references {padding-top:19px}
+.letter-references h3 {margin-bottom:8px;font-size:15px}
+.letter-source {display:flex;width:fit-content;gap:4px;color:var(--green);font-weight:530;font-size:13px;line-height:1.6;padding:4px 0}
+.letter-source:hover {text-decoration:underline;text-underline-offset:3px}
+.letter-references p {margin-top:6px}
+@media(max-width:780px){
+  #letter-box {margin-top:17px}
+  .letter-grid {grid-template-columns:minmax(0,1fr);gap:12px}
+  .letter-head {margin-bottom:17px}
+  .letter-switch {width:100%}
+  .letter-switch button {flex:1;padding:10px 6px}
+  #letter-text {height:260px;padding:12px;line-height:1.75}
+  .letter-tools {gap:10px}
+  .letter-tools button {min-height:36px}
+  .letter-tools .primary {min-width:110px;min-height:43px;padding:0 12px}
+  .letter-head p {font-size:14px}
+  .letter-paper {border-radius:15px;padding:15px}
+}
