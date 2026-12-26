@@ -548,7 +548,8 @@ header nav .nav-bar{position:absolute;left:0;bottom:0;height:3px;border-radius:3
 @property --bd-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false }
 
 .fx-rpos{position:relative}
-.fx-rclip{overflow:hidden}
+.fx-rclip{overflow:clip}
+@supports not (overflow:clip){.fx-rclip{overflow:hidden}}
 .fx-ripple{position:absolute;border-radius:50%;transform:translate(-50%,-50%) scale(0);pointer-events:none;z-index:6}
 .fx-ripple-dot{z-index:2}
 .fx-flash{position:absolute;inset:0;background:#3ec98b;pointer-events:none;z-index:5;opacity:0}
@@ -734,4 +735,217 @@ dialog#popup:not([open])::backdrop{opacity:0;backdrop-filter:blur(0);-webkit-bac
 }
 @media (max-width: 365px) {
   .v3home .hero p,.v3home .heroText p{font-size:12px!important;letter-spacing:0!important}
+}
+
+/* ===== 全学科学习中心：大版学段选择 + 平铺学科条 + 学科专属背景皮肤 ===== */
+.v2-study .sj-scope-panel{margin-top:18px;padding:18px 20px 16px;background:#fff;border:1px solid #e1ece6;border-radius:20px;box-shadow:0 10px 32px rgba(16,80,55,.045)}
+.v2-study .sj-stage-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.v2-study .sj-rowlabel{font-size:13px;font-weight:700;color:#4e6c60;letter-spacing:.5px;flex:none}
+.v2-study .sj-stagebtns{display:flex;gap:8px;flex-wrap:wrap}
+.v2-study button.sj-stagebtn{margin:0;padding:9px 22px;min-height:40px;border-radius:12px;border:1px solid #d7e5dd;background:#f6faf8;color:#234c3c;font-size:14.5px;font-weight:650;line-height:1.2;transition:all .24s cubic-bezier(.2,.8,.2,1)}
+.v2-study button.sj-stagebtn:hover{border-color:#8ec3ab;background:#eef7f2;transform:translateY(-1px)}
+.v2-study button.sj-stagebtn.on,.v2-study button.sj-stagebtn[aria-pressed="true"]{background:#107355!important;border-color:#107355!important;color:#fff!important;box-shadow:0 5px 16px rgba(16,115,85,.24)}
+.v2-study .sj-verwrap{margin-left:auto}
+.v2-study button.sj-verbtn{display:inline-flex;align-items:center;gap:6px;margin:0;padding:9px 15px;border-radius:12px;border:1px solid #cfe3d8;background:#f1f8f4;color:#145f48;font-size:13px;font-weight:650}
+.v2-study button.sj-verbtn:hover{background:#e5f3eb;border-color:#9ccbb4}
+.v2-study .sj-subj-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:14px;border-top:1px dashed #e6efe9}
+.v2-study button.sj-subjbtn{display:inline-flex;align-items:center;gap:7px;margin:0;padding:8px 15px;min-height:36px;border-radius:999px;border:1px solid #dde9e2;background:#fbfdfb;color:#2c4d3f;font-size:14px;font-weight:600;white-space:nowrap;transition:transform .2s,box-shadow .2s,border-color .2s,background .2s,color .2s}
+.v2-study .sj-subjbtn .sj-subdot{width:7px;height:7px;border-radius:50%;flex:none;transition:transform .2s}
+.v2-study button.sj-subjbtn:hover{transform:translateY(-1px);border-color:var(--subdot,#8ec3ab);background:#f2f8f5}
+.v2-study button.sj-subjbtn.on,.v2-study button.sj-subjbtn[aria-pressed="true"]{border-color:var(--subdot,#14865f);background:#eef7f2;color:var(--subdot,#107355);box-shadow:0 4px 12px rgba(20,80,55,.08);font-weight:700}
+@supports (background: color-mix(in srgb, red 10%, white)) {
+  .v2-study button.sj-subjbtn.on,.v2-study button.sj-subjbtn[aria-pressed="true"]{background:color-mix(in srgb, var(--subdot,#14865f) 11%, #fff);box-shadow:0 4px 14px color-mix(in srgb, var(--subdot,#14865f) 16%, transparent)}
+}
+.v2-study button.sj-subjbtn.on .sj-subdot{transform:scale(1.25)}
+.v2-study .sj-scope-panel .sj-meta{margin-top:12px;font-size:12.5px;color:#5c756a;line-height:1.6}
+.v2-study .sj-scope-panel .sj-meta b{margin-right:4px}
+
+/* 学科学习主面板通用布局 */
+.v2-study .sj-discipline{position:relative;overflow:hidden;border-radius:22px;padding:0;margin-top:20px;border:1px solid var(--sk-bd,#dcebe3);background:var(--sk-bg,linear-gradient(135deg,#f7fbf9,#eff7f2));box-shadow:0 14px 38px var(--sk-shadow,rgba(20,80,55,.06))}
+.v2-study .sj-disc-body{position:relative;z-index:2;padding:26px 28px 24px}
+.v2-study .sj-disc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.v2-study .sj-disc-head small{display:block;font-size:12.5px;font-weight:700;letter-spacing:1.2px;color:var(--sk-accent,#147355);margin-bottom:6px}
+.v2-study .sj-disc-head h2{margin:0;font-size:30px;line-height:1.2;letter-spacing:-.5px;color:var(--sk-title,#173d2f)}
+.v2-study .sj-disc-badge{display:inline-flex;align-items:center;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;color:var(--sk-accent,#147355);background:var(--sk-chip,rgba(255,255,255,.85));border:1px solid var(--sk-bd,#d6e8dd);box-shadow:0 2px 8px rgba(0,0,0,.03)}
+.v2-study .sj-disc-lead{margin:12px 0 18px;max-width:780px;font-size:14.5px;line-height:1.7;color:var(--sk-muted,#466257)}
+.v2-study .sj-askbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 18px;padding:13px 16px;border-radius:14px;background:rgba(255,255,255,.86);border:1px solid var(--sk-bd,#dcebe3)}
+.v2-study .sj-askbar small{display:block;font-size:11.5px;color:var(--sk-muted,#5a7469);margin-bottom:3px}
+.v2-study .sj-askbar b{font-size:14px;color:var(--sk-title,#183f30)}
+.v2-study .sj-disc-sub{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:6px 0 12px}
+.v2-study .sj-disc-sub b{font-size:16px;color:var(--sk-title,#173d2f)}
+.v2-study .sj-disc-sub small{font-size:12px;color:var(--sk-muted,#6a8277)}
+.v2-study .sj-topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;position:relative;z-index:2}
+.v2-study .sj-topics.slim{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:20px}
+.v2-study button.sj-topiccard{display:flex;flex-direction:column;align-items:flex-start;margin:0;padding:18px 20px 16px;text-align:left;border-radius:18px;background:rgba(255,255,255,.9);border:1px solid var(--sk-card-bd,rgba(255,255,255,.9));box-shadow:0 6px 22px rgba(25,55,40,.045),0 0 0 1px var(--sk-bd,rgba(210,230,220,.65));transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s cubic-bezier(.2,.8,.2,1);position:relative;overflow:hidden}
+.v2-study button.sj-topiccard:hover{transform:translateY(-3px);box-shadow:0 14px 32px var(--sk-shadow,rgba(20,80,55,.1)),0 0 0 1px var(--sk-accent,#14865f)}
+.v2-study .sj-topiccard .t-top{display:flex;align-items:center;justify-content:space-between;width:100%;gap:10px}
+.v2-study .sj-topiccard .t-top small{font-size:11.5px;font-weight:700;color:var(--sk-accent,#14865f);letter-spacing:.3px}
+.v2-study .sj-topiccard .t-mark{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 6px;border-radius:8px;font-style:normal;font-size:14px;font-weight:800;color:var(--sk-accent,#14865f);background:var(--sk-chip,#edf7f1);flex:none}
+.v2-study .sj-topiccard b{display:block;margin-top:10px;font-size:16.5px;line-height:1.4;color:var(--sk-title,#183d2f);font-weight:750}
+.v2-study .sj-topiccard p{margin:6px 0 0;font-size:13px;line-height:1.55;color:var(--sk-muted,#5c7368)}
+.v2-study .sj-topiccard .t-go{display:inline-flex;align-items:center;gap:5px;margin-top:13px;font-size:12.5px;font-weight:700;color:var(--sk-accent,#14865f)}
+.v2-study button.sj-topiccard.slim{padding:15px 16px 13px}
+.v2-study button.sj-topiccard.slim .t-top small{color:var(--sk-title,#183d2f);font-size:13.5px}
+.v2-study button.sj-topiccard.slim p{font-size:12.5px}
+.v2-study .sj-disc-foot{margin-top:20px;padding-top:16px;border-top:1px solid var(--sk-bd,rgba(200,225,212,.6));position:relative;z-index:2}
+.v2-study .sj-disc-foot .flow{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.v2-study .sj-disc-foot small{font-size:12px;color:var(--sk-muted,#5d756b);line-height:1.6}
+.v2-study .sj-askmore{margin-top:6px}
+
+/* 背景漂浮符号与装饰层 */
+.v2-study .sj-subjbg{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.v2-study .sj-subjbg .bg-sym{position:absolute;font-family:Georgia,"Times New Roman",serif;font-weight:600;opacity:.12;pointer-events:none;animation:bgFloat 11s ease-in-out infinite alternate}
+.v2-study .sj-subjbg .bg-sym.s1{right:8%;top:9%;font-size:34px}
+.v2-study .sj-subjbg .bg-sym.s2{right:24%;top:4%;font-size:24px;animation-delay:-3s}
+.v2-study .sj-subjbg .bg-sym.s3{right:4%;bottom:14%;font-size:30px;animation-delay:-6s}
+.v2-study .sj-subjbg .bg-sym.s4{left:4%;bottom:5%;font-size:22px;animation-delay:-8s}
+.v2-study .sj-subjbg .bg-art{position:absolute;pointer-events:none}
+@keyframes bgFloat{0%{transform:translate3d(0,0,0) rotate(-3deg)}100%{transform:translate3d(-8px,12px,0) rotate(3deg)}}
+
+/* 1) 语文 · 水墨宣纸 */
+.v2-study .sj-discipline.k-yuwen{
+  --sk-accent:#2f3b39;--sk-title:#1d2624;--sk-muted:#4c5a56;--sk-bd:#ddd8ca;--sk-card-bd:#ffffff;--sk-chip:#efece2;--sk-shadow:rgba(50,58,54,.12);
+  --sk-bg:radial-gradient(circle at 82% 12%, rgba(255,255,255,.95), transparent 45%),linear-gradient(135deg,#f9f7f1 0%,#f2efe6 60%,#ece8dc 100%);
+}
+.v2-study .k-yuwen .ink-blot{position:absolute;border-radius:50%;filter:blur(12px);background:radial-gradient(closest-side, rgba(38,48,46,.15), rgba(38,48,46,.06) 58%, transparent 76%);animation:inkBreathe 9s ease-in-out infinite alternate}
+.v2-study .k-yuwen .ink-blot.b1{width:340px;height:280px;right:-40px;top:-70px}
+.v2-study .k-yuwen .ink-blot.b2{width:260px;height:240px;left:-60px;bottom:-80px;animation-delay:-4.5s;opacity:.8}
+.v2-study .k-yuwen .bg-art{width:100%;height:200px;left:0;bottom:0;color:#3b4745;opacity:.55}
+.v2-study .k-yuwen .bg-sym{font-family:"Songti SC","STSong","SimSun",serif;color:#2d3836;opacity:.15;font-weight:500}
+.v2-study .k-yuwen .sj-disc-head small{color:#b6433a}
+.v2-study .k-yuwen .sj-disc-badge{background:rgba(255,255,255,.82);border-color:#d8d2c3;color:#2f3b39}
+.v2-study .k-yuwen .sj-topiccard .t-mark{border-radius:6px;background:#b6433a;color:#fff;font-family:"Songti SC","STSong",serif;box-shadow:0 3px 8px rgba(182,67,58,.24)}
+.v2-study .k-yuwen .sj-topiccard b{font-family:"Songti SC","STSong",serif;font-size:17.5px;letter-spacing:.5px}
+.v2-study .k-yuwen .sj-topiccard .t-go{color:#8f332b}
+@keyframes inkBreathe{0%{transform:scale(1) translate(0,0);opacity:.75}100%{transform:scale(1.14) translate(-14px,8px);opacity:1}}
+
+/* 2) 英语 · 英伦信笺 */
+.v2-study .sj-discipline.k-yingyu{
+  --sk-accent:#345fa8;--sk-title:#1f3a66;--sk-muted:#546985;--sk-bd:#d5dfee;--sk-chip:#eaf0f9;--sk-shadow:rgba(52,95,168,.1);
+  --sk-bg:linear-gradient(135deg,#fbf9f3,#f2f0e6);
+}
+.v2-study .k-yingyu .lines-bg{position:absolute;inset:0;background:repeating-linear-gradient(to bottom, transparent 0, transparent 29px, rgba(58,103,177,.065) 29px, rgba(58,103,177,.065) 30px)}
+.v2-study .k-yingyu .ring-stamp{position:absolute;right:7%;top:12%;width:112px;height:112px;border:2px dashed rgba(184,86,72,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:2px;color:rgba(184,86,72,.42);font-family:Georgia,serif;transform:rotate(-14deg)}
+.v2-study .k-yingyu .bg-sym{color:#345fa8;font-style:italic;opacity:.15}
+.v2-study .k-yingyu .sj-topiccard .t-mark{font-family:Georgia,serif;font-style:italic}
+
+/* 3) 物理 · 星轨蓝印 */
+.v2-study .sj-discipline.k-wuli{
+  --sk-accent:#2a59a8;--sk-title:#183768;--sk-muted:#4e678c;--sk-bd:#d3e1f5;--sk-chip:#e7f0fc;--sk-shadow:rgba(42,89,168,.1);
+  --sk-bg:linear-gradient(135deg,#f3f8ff 0%,#e9f1fd 65%,#e2edfc 100%);
+}
+.v2-study .k-wuli .bg-art.atom{width:330px;height:240px;right:-20px;top:-24px;color:#2a6aa8;opacity:.18;stroke-width:1.8px;animation:spinSlow 50s linear infinite}
+.v2-study .k-wuli .bg-sym{color:#2a59a8;font-style:italic}
+
+/* 4) 化学 · 试剂琉璃 */
+.v2-study .sj-discipline.k-huaxue{
+  --sk-accent:#0c7d78;--sk-title:#134f4b;--sk-muted:#4a6f6b;--sk-bd:#cde8e4;--sk-chip:#e3f5f2;--sk-shadow:rgba(12,125,120,.09);
+  --sk-bg:linear-gradient(135deg,#f2fbf9 0%,#e8f7f4 60%,#e3f3ef 100%);
+}
+.v2-study .k-huaxue .bg-art.mol{width:310px;height:230px;right:1%;bottom:-20px;color:#0c857d;opacity:.2;stroke-width:2px}
+.v2-study .k-huaxue .bg-sym{color:#0c7d78}
+
+/* 5) 生物 · 叶绿脉络 */
+.v2-study .sj-discipline.k-shengwu{
+  --sk-accent:#358a32;--sk-title:#235623;--sk-muted:#537153;--sk-bd:#d3e9ce;--sk-chip:#e8f6e4;--sk-shadow:rgba(53,138,50,.09);
+  --sk-bg:linear-gradient(135deg,#f4fbf1 0%,#eaf6e5 60%,#e2f2dc 100%);
+}
+.v2-study .k-shengwu .bg-art.dna{width:230px;height:270px;right:6%;top:-12px;color:#3a9439;opacity:.17;stroke-width:2.4px}
+.v2-study .k-shengwu .bg-sym{color:#358a32}
+
+/* 6) 历史 · 竹简古卷 */
+.v2-study .sj-discipline.k-lishi{
+  --sk-accent:#94612a;--sk-title:#4f3417;--sk-muted:#766047;--sk-bd:#e5d5bc;--sk-chip:#f3e8d4;--sk-shadow:rgba(148,97,42,.1);
+  --sk-bg:linear-gradient(135deg,#f9f3e6 0%,#f2e7d2 60%,#ecdfc6 100%);
+}
+.v2-study .k-lishi .bamboo-bg{position:absolute;inset:0;background:repeating-linear-gradient(90deg, rgba(146,102,48,.045) 0, rgba(146,102,48,.045) 28px, rgba(146,102,48,.10) 28px, rgba(146,102,48,.10) 29px, transparent 29px, transparent 58px);mask-image:linear-gradient(to left, rgba(0,0,0,1), transparent 60%);-webkit-mask-image:linear-gradient(to left, rgba(0,0,0,1), transparent 60%)}
+.v2-study .k-lishi .bg-sym{font-family:"Songti SC","STSong",serif;color:#8a5722;opacity:.16;font-size:38px!important}
+.v2-study .k-lishi .sj-topiccard b{font-family:"Songti SC","STSong",serif}
+
+/* 7) 政治 · 朱红书简 */
+.v2-study .sj-discipline.k-zhengzhi{
+  --sk-accent:#b03d3d;--sk-title:#5c1f1f;--sk-muted:#7c5555;--sk-bd:#ecd3d1;--sk-chip:#faeae8;--sk-shadow:rgba(176,61,61,.09);
+  --sk-bg:linear-gradient(135deg,#fdf7f5 0%,#f9eeeb 60%,#f5e6e2 100%);
+}
+.v2-study .k-zhengzhi .book-lines{position:absolute;right:5%;top:10%;width:200px;height:140px;border:1px solid rgba(176,61,61,.16);border-radius:10px;background:repeating-linear-gradient(to bottom, transparent 0, transparent 20px, rgba(176,61,61,.1) 20px, rgba(176,61,61,.1) 21px);opacity:.6}
+.v2-study .k-zhengzhi .seal-frame{position:absolute;right:8%;bottom:14%;width:58px;height:58px;border:2px solid rgba(176,61,61,.24);border-radius:8px;display:flex;align-items:center;justify-content:center;color:rgba(176,61,61,.32);font-family:"Songti SC",serif;font-weight:700;font-size:17px;transform:rotate(-8deg)}
+
+/* 8) 地理 · 山川等高线 */
+.v2-study .sj-discipline.k-dili{
+  --sk-accent:#287d64;--sk-title:#194f3f;--sk-muted:#4d7064;--sk-bd:#cde7dc;--sk-chip:#e5f5ee;--sk-shadow:rgba(40,125,100,.1);
+  --sk-bg:linear-gradient(135deg,#f2fbf7 0%,#e8f6ef 55%,#e2f2eb 100%);
+}
+.v2-study .k-dili .bg-art.contour{width:460px;height:250px;right:-30px;bottom:-25px;color:#2c8d6f;opacity:.26;stroke-width:2px}
+.v2-study .k-dili .bg-sym{color:#287d64}
+
+/* 9) 计算机 · 代码网格 */
+.v2-study .sj-discipline.k-code{
+  --sk-accent:#23695c;--sk-title:#153f37;--sk-muted:#4b6c64;--sk-bd:#cfe3dd;--sk-chip:#e5f3ef;--sk-shadow:rgba(35,105,92,.09);
+  --sk-bg:linear-gradient(135deg,#f4f9f8 0%,#eaf3f1 100%);
+}
+.v2-study .k-code .code-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(35,105,92,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(35,105,92,.07) 1px,transparent 1px);background-size:26px 26px;mask-image:radial-gradient(circle at 85% 20%, #000 0%, transparent 68%);-webkit-mask-image:radial-gradient(circle at 85% 20%, #000 0%, transparent 68%)}
+.v2-study .k-code .code-grid.soft{mask-image:radial-gradient(circle at 85% 20%, #000 0%, transparent 68%)}
+.v2-study .k-code .bg-sym{font-family:"SF Mono",Menlo,Consolas,monospace;color:#23695c;font-weight:700}
+
+/* 小学数学方向面板（翡翠几何） */
+.v2-study .sj-discipline.k-shuxue{
+  --sk-accent:#14865f;--sk-title:#154a36;--sk-muted:#4f6f61;--sk-bd:#d3e9dd;--sk-chip:#e6f5ed;--sk-shadow:rgba(20,134,95,.09);
+  --sk-bg:linear-gradient(135deg,#f4fbf7 0%,#eaf6ef 100%);
+}
+.v2-study .k-shuxue .bg-sym{color:#14865f;font-style:italic}
+
+/* 作品说明页全学科边界卡 */
+.v2-aboutscope{margin-top:18px}
+.v2-aboutscope-in{padding:24px 26px;border-radius:22px;background:linear-gradient(120deg,#f7fbf9 0%,#f4f6f0 50%,#f8f4ee 100%);border:1px solid #ddebe3;box-shadow:0 10px 30px rgba(16,80,55,.04)}
+.v2-aboutscope-in h2{margin:10px 0 12px;font-size:22px;color:#163f30;letter-spacing:-.3px}
+.v2-aboutscope-in p{font-size:14px;line-height:1.75;color:#3e5c50;margin:0 0 10px;max-width:960px}
+.v2-aboutscope-in .flow{margin-top:14px}
+
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce) {
+  .v2-study .sj-subjbg .bg-sym,.v2-study .k-yuwen .ink-blot,.v2-study .k-wuli .bg-art.atom{animation:none!important}
+}
+
+/* 手机端学科选择与主题面板适配 */
+@media (max-width: 760px) {
+  .v2-study .sj-scope-panel{padding:14px 14px 12px;border-radius:18px}
+  .v2-study .sj-stage-row{gap:8px}
+  .v2-study .sj-rowlabel{width:100%;font-size:12px;margin-bottom:2px}
+  .v2-study .sj-stagebtns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:6px}
+  .v2-study button.sj-stagebtn{padding:10px 4px;min-height:38px;font-size:14px;text-align:center}
+  .v2-study .sj-verwrap{margin-left:0;width:100%}
+  .v2-study button.sj-verbtn{justify-content:center;width:100%;padding:9px 12px}
+  .v2-study .sj-subj-strip{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-right:-14px;padding-right:14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .v2-study .sj-subj-strip::-webkit-scrollbar{display:none}
+  .v2-study button.sj-subjbtn{padding:8px 13px;font-size:13.5px;min-height:35px}
+  .v2-study .sj-disc-body{padding:20px 16px 18px}
+  .v2-study .sj-disc-head h2{font-size:25px}
+  .v2-study .sj-disc-lead{font-size:13.5px;margin:10px 0 14px}
+  .v2-study .sj-topics,.v2-study .sj-topics.slim{grid-template-columns:1fr;gap:10px}
+  .v2-study button.sj-topiccard{padding:15px 16px 13px;border-radius:15px}
+  .v2-study .sj-topiccard b{font-size:15.5px;margin-top:8px}
+  .v2-study .k-yuwen .bg-sym.s1,.v2-study .k-lishi .bg-sym{font-size:28px!important}
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .v2-study .sj-topics.slim{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* 精修：手机 Tab 不折行、水墨朱砂印章 */
+.v2-study .sj-tabs button{white-space:nowrap!important}
+@media (max-width: 760px) {
+  .v2-study .sj-tabs{padding:4px!important;width:100%!important}
+  .v2-study .sj-tabs button{flex:1;padding:7px 4px!important;font-size:12px!important;line-height:1.2}
+}
+.v2-study .k-yuwen .ink-seal{position:absolute;right:11%;top:26%;width:44px;height:44px;border:2px solid rgba(182,67,58,.28);border-radius:7px;display:flex;align-items:center;justify-content:center;color:rgba(182,67,58,.36);font-family:"Songti SC","STSong","SimSun",serif;font-size:24px;font-weight:700;transform:rotate(-6deg);background:rgba(182,67,58,.03)}
+@media (max-width: 760px) {
+  .v2-study .k-yuwen .ink-seal{width:36px;height:36px;font-size:20px;right:8%;top:4%}
+}
+
+/* 修复触屏横滑胶囊被 flex-shrink 压缩（pointerdown 后松手落空）+ 桌面 10 学科等宽一排 */
+.v2-study .sj-subj-strip{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding-bottom:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.v2-study .sj-subj-strip::-webkit-scrollbar{display:none}
+.v2-study button.sj-subjbtn{flex-shrink:0}
+@media (min-width: 961px) {
+  .v2-study .sj-subj-strip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));overflow:visible}
+  .v2-study button.sj-subjbtn{justify-content:center;padding:8px 4px;font-size:13.5px}
 }

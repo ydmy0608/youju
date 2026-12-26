@@ -113,7 +113,9 @@ const Studio=(()=>{
    if(!q&&!m&&mode==='ask')return false;
    if(explicitAnswer&&mode==='ask'){explicitAnswer=false;return false}
    const subjectMatch=Cloud.mode()!=='school'&&Study.relevant(q||m);
-   const askWantsCourse=/(?:不考|只考|重点为|复习范围|考试范围)/.test(q||m)||/(?:找课|选课|帮我找.*课|推荐.*(?:网课|课程|视频)|哪一节课|哪一节讲|哪节课|哪门课|在哪个视频|视频第几集)/.test(q)||/^\s*(?:高数|高等数学)?\s*\d\.\d(?:\.\d)?\s*$/.test(q);
+   const explicitCourse=/(?:不考|只考|重点为|复习范围|考试范围)/.test(q||m)||/(?:找课|选课|帮我找.*课|推荐.*(?:网课|课程|视频)|哪一节课|哪一节讲|哪节课|哪门课|在哪个视频|视频第几集)/.test(q)||/^\s*(?:高数|高等数学)?\s*\d\.\d(?:\.\d)?\s*$/.test(q);
+   const isNaturalQuestion=/(?:是谁|谁发明|谁创造|为什么|为何|是什么|什么叫|怎么|哪些|吗|？|\?)/.test(q);
+   const askWantsCourse=explicitCourse||(Cloud.mode()==='local'&&!isNaturalQuestion);
    if(mode==='study'||(subjectMatch&&askWantsCourse)){
      Study.open(q,m);to('study');return true
    }
@@ -130,6 +132,24 @@ const Studio=(()=>{
    if(view==='chat'||view==='task'||(view==='study'&&Study.active()))group=B('verify',icon('layer',16)+'查证这道题','text')+(view==='study'?B('askThis',icon('spark',16)+'继续问答','text'):B('studyThis',icon('book',16)+'找课','text'));
     return group?`<div class="v2-topactions">${group}</div>`:'';
  }
+function askTopic(text){
+  const q=String(text||'').trim();if(!q)return;
+  const byokHost=typeof Byok!=='undefined';
+  if(Cloud.mode()!=='smart'&&Cloud.mode()!=='byok'){
+    if(!Cloud.setMode(byokHost?'byok':'smart')){
+      draft=q;pending=[];mode='ask';to('home');$('#question')?.focus({preventScroll:true});
+      tip('当前文件为离线/本机模式，不含云端问答：问题已填入首页，可复制去任意 AI 提问，或联网打开公网链接体验模型讲解。');
+      return;
+    }
+  }
+  draft=q;pending=[];mode='ask';
+  if(!Cloud.enabled()){
+    draft=q;mode='ask';to('home');
+    tip('云端问答尚未连接完成：问题已填入首页输入框，稍候点「问有据」即可发送。');
+    return;
+  }
+  Cloud.begin();
+}
  function tools(){
     return `<div class="v2-toolgrid">${[['desk','layer','回执比对','比对名称、赛道、组别和最新状态'],['blind','file','匿名检查','在文件名和正文里定位身份线索'],['letters','edit','申请书检查','核对入团、入党申请书的书写格式'],['pair','list','通知对照','逐句比对新旧通知的时间、金额和条件']].map(([k,i,t,d],ti)=>B(k,`<div class="v2-tctop"><span class="v2-tico">${icon(i,21)}</span><span class="v2-tnum">0${ti+1}</span></div><b>${t}</b><small>${d}</small><span class="v2-tgo">进入工具 ${icon('arrow',14)}</span>`,'v2-toolcard')).join('')}</div>`
  }
@@ -155,6 +175,15 @@ const Studio=(()=>{
           <p>Mac 下载体验包双击「启动有据.command」，用系统自带的文字识别读取 PDF 与图片，配合本机规则核验与公开校站查找；也可运行「自选服务.command」临时输入 Key 供单次进程使用，进程退出即失效。</p>
           <p>普通电脑也可直接双击离线体验 HTML，直接使用本机核验、申请书检查、匿名稿自查与通知对照，无需任何 Key。</p></div>
       </div></section>
+      <section class="v2-page v2-aboutscope">
+        <div class="v2-aboutscope-in">
+          <span class="v2-etag">学科与学段支持范围 · 诚实边界</span>
+          <h2>全学科问答与检索已覆盖小学至大学；本地逐节精讲聚焦高数。</h2>
+          <p><b>支持全学科、覆盖小学至大学学段：</b>学习中心的学科方向提问、「校园问答 / 查证」的模型讲解、确认度追问（A/B/C/D 选项卡）与公开资料检索，均支持语文、数学、英语、物理、化学、生物、历史、政治、地理、计算机等学科及小学、初中、高中、大学学段。</p>
+          <p><b>本地内置精讲边界：</b>结构化逐节课本卡片与原创练习题目前收录大学《高等数学》（同济八版）上册 ${Curriculum.lessons.length} 个核心知识点；初中、高中数学另附教材版本 3.2 章节对照示例。学习中心里各学科「常见学习方向」卡片为「点击直接问模型」的引导入口（页内已标明），并非冒充本地已收录课本章节；在纯离线 HTML 无模型配置时，学科提问会将问题填入首页供复制到外部 AI 使用。</p>
+          <div class="flow">${B('study','去学习中心切换学科看看 '+icon('next',15),'primary')}</div>
+        </div>
+      </section>
       <section class="v2-page v2-aboutstory"><h2>同一个课号，指向两堂不同的课。</h2><p>华东理工大学的 2.2.1 讲导数定义，对外经济贸易大学的 2.2.1 讲四则求导。有据按知识点对照教材、课程与教辅，让你做一道新题，看看哪一步还没弄懂。</p><div class="flow">${B('sampleCourse','亲自试一次 '+icon('next',16),'primary')}${B('study','浏览学习中心','secondary')}</div><details><summary>资料覆盖和验证方式</summary><p>大一高数覆盖同济第八版上册的 ${Curriculum.lessons.length} 个知识点，每点有两道原创小题。章节来自公开目录，选课理由和练习由有据整理。未核实的播放权限和版次会单独标注。其他学段可用版本示例和联网查找。</p><div class="v2-srclinks">${Object.values(Curriculum.sources).map(s=>go(s.url,esc(s.title)+icon('open',15),'text')).join('')}</div></details></section>`;
   }
  function dispatch(k,v,j){
@@ -201,5 +230,5 @@ const Studio=(()=>{
    }
    return true
  }
- return {purgeStudy:()=>{for(const [i,item] of book)if(item.study)book.delete(i)},init,bar,home,tools,proofPage,about,dispatch,submit,remember,before,openProof,fresh:()=>{mode='ask'}}
+ return {purgeStudy:()=>{for(const [i,item] of book)if(item.study)book.delete(i)},init,bar,home,tools,proofPage,about,dispatch,submit,remember,before,openProof,askTopic,fresh:()=>{mode='ask'}}
 })();

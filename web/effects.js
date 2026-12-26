@@ -753,6 +753,7 @@
       }
       bindSpotlight(card);
     });
+    document.querySelectorAll('.v2-study .sj-topiccard').forEach(card => bindSpotlight(card));
 
     // 2) 课程详情深绿大卡（无穷小的比较等）：深底翡翠极光 + 微光公式漂浮 + 视差
     const tip = document.querySelector('.v2-study .sj-tip');

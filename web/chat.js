@@ -215,5 +215,5 @@ const Cloud=(()=>{
    state=s.state;versions=s.versions.slice();selected=modes().includes(s.selected)?s.selected:modes()[0];
    if(state?.busy&&!current)state={...state,busy:false,error:'上次的请求已中止，可重新提问。'}
  }
- return {init,controls,notice,begin,enabled:on,resume,record,act,page,snapshot,restore,mode:()=>selected,question:()=>state?.q||''}
+ return {init,controls,notice,begin,enabled:on,resume,record,act,page,snapshot,restore,mode:()=>selected,setMode:m=>{if(modes().includes(m)){selected=m;refresh();return true}return false},question:()=>state?.q||''}
 })();
