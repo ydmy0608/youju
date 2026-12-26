@@ -720,3 +720,13 @@ dialog#popup:not([open])::backdrop{opacity:0;backdrop-filter:blur(0);-webkit-bac
 @media (prefers-reduced-motion: reduce){
   .fx-chip-check{display:none!important}
 }
+
+/* 手机端首页标题区居中排版（仅 ≤760px，桌面端保持左对齐） */
+@media (max-width: 760px) {
+  .v3home .v3-hero{margin:8px 0 0!important;padding:22px 14px 18px!important;border-radius:20px!important}
+  .v3home .heroText{text-align:center!important;max-width:100%!important;margin:0 auto!important}
+  .v3home .v3-eyebrow{justify-content:center!important;margin-left:auto!important;margin-right:auto!important}
+  .v3home .v3-hero h1{text-align:center!important}
+  .v3home .hero p,.v3home .heroText p{text-align:center!important;margin-left:auto!important;margin-right:auto!important;text-wrap:balance!important}
+  .v3home .v3-hotbar{justify-content:flex-start!important;text-align:left!important}
+}
